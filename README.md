@@ -9,7 +9,11 @@ Trong thực tế, mã container có thể được in theo nhiều bố cục k
 Đồ án tập trung giải quyết các vấn đề trên, đồng thời tối ưu tốc độ xử lý để hệ thống có thể hoạt động trên laptop sử dụng CPU mà không cần GPU.
 
 ## 2. Demo
+**Video Demo**
+
 https://github.com/user-attachments/assets/c58ae7a2-98b4-4855-b601-107b05a005a6
+
+
 Hệ thống cung cấp giao diện Streamlit cho phép người dùng:
 
 - Tải video lên để nhận diện mã container.
