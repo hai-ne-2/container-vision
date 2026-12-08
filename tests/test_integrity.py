@@ -26,6 +26,8 @@ def sha256(path):
 class FrozenDatasetTests(unittest.TestCase):
     def test_detection_fingerprint_and_inputs(self):
         folder = ROOT / "data/processed/detection_v1_0"
+        if not folder.exists():
+            self.skipTest("Frozen detection dataset is not included in Git")
         summary = json.loads((folder / "summary.json").read_text())
         self.assertEqual(summary["version_status"], "frozen_v1.0")
         for source, filename in (("pranw-v7", "pranw-v7-coco.zip"),
@@ -44,6 +46,8 @@ class FrozenDatasetTests(unittest.TestCase):
         self.assertEqual(fingerprint, M1)
 
     def test_ocr_lineage_and_file_hashes(self):
+        if not (ROOT / "data/processed").exists():
+            self.skipTest("Frozen OCR datasets are not included in Git")
         for version, expected in OCR.items():
             folder = ROOT / "data/processed" / ("ocr_" + version)
             meta = json.loads((folder / "fingerprint.json").read_text())

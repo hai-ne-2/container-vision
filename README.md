@@ -216,35 +216,51 @@ Model weights, dataset và các artifact thực nghiệm không được lưu tr
 - Streamlit
 - FFmpeg
 
-## 9. Hướng dẫn sử dụng
+## 9. Cài đặt và sử dụng
 
-### Yêu cầu
+Hỗ trợ đã kiểm chứng: Linux x86_64, Python 3.12, CPU. Cần `git`, `ffmpeg`, `ffprobe` và hai môi trường Python riêng để tránh xung đột PyTorch/PaddlePaddle. Trên Ubuntu, cài `git` và FFmpeg bằng `sudo apt-get update && sudo apt-get install -y git ffmpeg`; kiểm tra `python3.12 --version` trước khi tạo venv. Dataset và video mẫu không có trong Git; hãy upload video của bạn.
 
-- Python và các dependency tương ứng.
-- FFmpeg và FFprobe.
-- Môi trường YOLOX và PaddleOCR.
-- Các model weights và ONNX graph đã huấn luyện.
+```bash
+git clone https://github.com/hai-ne-2/container-vision.git
+cd container-vision
+python3.12 -m venv .venv
+.venv/bin/python -m pip install torch==2.5.1 torchvision==0.20.1 --index-url https://download.pytorch.org/whl/cpu
+.venv/bin/python -m pip install -r requirements.txt
+python3.12 -m venv data/external/ocr/.venv
+data/external/ocr/.venv/bin/python -m pip install -r requirements-ocr.txt
 
-### Chạy ứng dụng
+git clone https://github.com/Megvii-BaseDetection/YOLOX.git data/external/YOLOX
+git -C data/external/YOLOX checkout 6ddff4824372906469a7fae2dc3206c7aa4bbaee
+git clone https://github.com/PaddlePaddle/PaddleOCR.git data/external/PaddleOCR
+git -C data/external/PaddleOCR checkout 40c56628fda416e1c8710eb19e4b260536902520
+```
 
-Sau khi chuẩn bị đầy đủ môi trường và model:
+Cần chuẩn bị gói model thật theo [manifest và lưu ý giấy phép](docs/model_assets.md). Gói chưa được phát hành; không có link tải công khai ở thời điểm viết tài liệu. Sau khi nhận asset `container-vision-models-v1.tar.gz`, kiểm SHA-256 trước khi giải nén:
+
+```bash
+MODEL_BUNDLE=/duong/dan/container-vision-models-v1.tar.gz
+printf '%s  %s\n' '15d57fdd222fa5d60ea1b313ec2dba75b523d2399110c181cc61629987bb9378' "$MODEL_BUNDLE" | sha256sum -c -
+tar -xzf "$MODEL_BUNDLE"
+.venv/bin/python scripts/verify_install.py
+```
+
+Chạy CLI trên video của bạn, tạo output trong thư mục bị Git ignore:
+
+```bash
+.venv/bin/python scripts/run_container_vision.py \
+    --video /duong/dan/video.mp4 \
+    --output data/analysis/my_run.mp4 \
+    --frame-stride 1
+```
+
+Chạy giao diện và chọn **Upload MP4/WebM**:
 
 ```bash
 .venv/bin/streamlit run container_vision/app.py \
-    --server.address 127.0.0.1 \
-    --server.port 8501 \
-    --server.maxUploadSize 512
+    --server.address 127.0.0.1 --server.port 8501 --server.maxUploadSize 512
 ```
 
-Truy cập `http://127.0.0.1:8501` và tải video lên để sử dụng hệ thống.
-
-### Chạy unit tests
-
-```bash
-.venv/bin/python -m unittest discover -s tests
-```
-
-Xem thêm [hướng dẫn demo](docs/demo.md).
+Mở `http://127.0.0.1:8501`. Cấu hình inference mặc định là E1 + L8 + T1/V2/Linewise, ONNX Runtime FP32, 4 CPU threads; video dùng track-based OCR cache. Chạy `.venv/bin/python -m unittest discover -s tests`; trên clone không có dataset, hai bài kiểm frozen dataset sẽ báo `skipped`, còn test inference vẫn chạy. Xem [hướng dẫn demo](docs/demo.md).
 
 ## 10. Hạn chế
 
