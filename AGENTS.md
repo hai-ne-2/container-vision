@@ -1,22 +1,20 @@
 # ContainerVision
 
-Mục tiêu: nhận diện mã container gần thời gian thực từ video; bản demo nhận video upload và phát lại như luồng camera trực tiếp. Huấn luyện trên GPU Colab/Kaggle, triển khai inference offline trên CPU laptop.
+Nhận diện mã container ISO 6346 gần thời gian thực từ video upload; demo phát lại như camera. Training lịch sử chạy trên GPU Colab/Kaggle; sản phẩm chạy offline trên CPU laptop.
 
-## Trạng thái và lộ trình
+## Trạng thái khóa
 
-- **M0:** phân tích tham khảo, khảo sát nguồn và audit PranW v7/Dasad v1. Báo cáo nằm trong `docs/`; ảnh audit cũ bị mất, xem ghi chú trong tài liệu.
-- **M1:** dữ liệu Text Detection đã làm sạch. `data/processed/detection_v1_0/` đã **frozen**; không sửa ZIP, quyết định duyệt, thuật toán, split hoặc kết quả. Huấn luyện detector chỉ khi được giao.
-- **M2 dự kiến:** tạo nhãn/crop OCR được xác minh và huấn luyện recognizer; kế thừa `source_group` và split của M1.
-- **M3 dự kiến:** kiểm tra ISO 6346, tracking và temporal consensus.
-- **M4 dự kiến:** pipeline video và demo video upload mô phỏng camera.
-- **M5 dự kiến:** đánh giá end-to-end, đo hiệu năng CPU và hoàn thiện bản demo offline.
+- M0–M5 đã hoàn thành. Kết quả và giới hạn ở `docs/final_results.md`.
+- Chỉ dùng PranW v7 và Dasad v1. Detection v1.0 cùng OCR v1.0/v1.1/v1.2 đều frozen; fingerprint ở `docs/datasets.md`. Không sửa ZIP, ảnh, bbox, split, manifest, nhãn, `scripts/detection_decisions.json` hoặc script chuẩn bị Detection.
+- Inference: E1 input 416, L8, T1 ngang, V2 v1.2 dọc, Linewise nhiều dòng; ONNX Runtime FP32/4 CPU threads, ISO 6346, IoU tracking, temporal consensus và OCR cache theo track cho video. SHA khóa ở `scripts/ocr_inference_config.json`. Không dùng test để tuning.
 
-M2–M5 là hướng triển khai từ mục tiêu dự án, chưa có đặc tả kỹ thuật được khóa. Chỉ thực hiện phần việc thuộc milestone được giao.
+## Source hiện hành
 
-## Tổ chức source
+- `container_vision/`: code sản phẩm (`models`, `recognition`, `layout`, `tracking`, `video`, `app`).
+- `scripts/`: CLI, cấu hình inference đã khóa, script và quyết định tái lập Detection.
+- `tests/`: regression tests cho inference.
+- `models/`: checkpoint và ONNX graph cuối, Git ignore.
+- `data/`: nguồn, frozen dataset, upstream, video và artifact cuối, Git ignore.
+- `docs/`: hướng dẫn ngắn và kết quả cuối. Chi tiết training/audit đã được lưu ngoài project tại `../container-vision-archive-2026-12-08/`; không xóa archive.
 
-- `scripts/`: chuẩn bị dữ liệu, huấn luyện, đánh giá; giữ `detection_decisions.json` trong Git để tái lập M1.
-- `data/`: ZIP gốc và dữ liệu dẫn xuất; không đưa lên Git. `docs/`: quyết định, provenance và báo cáo.
-- Khi thật sự cần, dùng `container_vision/` cho code sản phẩm, `models/` cho weights và `tests/` cho kiểm thử. Không tạo abstraction, thư mục hoặc file chưa cần thiết.
-
-Không tự ý chuyển milestone, đổi phương pháp thực nghiệm hoặc huấn luyện model ngoài phạm vi được giao.
+Giữ source đơn giản, không thêm abstraction hoặc thư mục không cần thiết. Không tự đổi model, thuật toán, threshold hoặc kết quả thực nghiệm đã khóa.

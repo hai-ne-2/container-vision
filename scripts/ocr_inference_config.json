@@ -1,0 +1,24 @@
+{
+  "version": "ocr_inference_v1",
+  "selection_split": "ocr_v1_2_validation_only",
+  "ocr_dataset_fingerprint": "234bbea69684dc2e71b6417d612ce0ce292466a7748859917ea4129912f8a948",
+  "layout_method": "L8",
+  "horizontal": "T1 best epoch 25 on original crop",
+  "vertical_upright": "V2_rotation best epoch 40; rotate whole crop 90 degrees counterclockwise",
+  "multi_line": "L8 line segmentation; T1 each line top-to-bottom; concatenate",
+  "other_layouts": "abstain",
+  "iso_6346": "validate structure and check digit; do not alter OCR text",
+  "e1_checkpoint_sha256": "01e3b287dd2de39be3fba37b27515c1553b0f837023aed569120be844bbd586b",
+  "t1_checkpoint_sha256": "12e538f155de82b4864709e9aed1972ae6be80e3620015c32f7a8183ba3db3b6",
+  "v2_checkpoint_sha256": "1ecea5f5efca861d8e87db759c826941ffcea7c2d636072e542914dd361f6f8c",
+  "validation_summary_sha256": "09496ac338de90b65bc251986f17264254e2e241ac885f3c70da20af427aad2b",
+  "selection_rule": "Higher normalized EM on same 396 validation crops, then lower CER, abstain and CPU latency",
+  "cpu_backend": "onnx",
+  "cpu_threads": 4,
+  "onnx_export_manifest_sha256": "4dd0127746c681c8d492eedb507e17c17e610ad0af4f996c5135d0bf8ebdbb6c",
+  "onnx_models_sha256": {
+    "e1": "0058e68dc55ee890d3a398a2d095a5e741c8f04924fb3829cca959b3e9252e7f",
+    "t1": "d43559df5efbde3e16ef1c28d5d378219a86eed3975d1216588860c62503d7bc",
+    "v2": "89a302de22bb1982ecc494ced624f4e51d6f22a85058598715825d263b0d86ab"
+  }
+}

@@ -1,6 +1,9 @@
 /data/
 /models/
 /.venv/
+/.aws/
+/.codex/
+/.agents/
 /venv/
 /env/
 __pycache__/
